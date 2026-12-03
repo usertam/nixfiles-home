@@ -126,6 +126,10 @@ in
         "*" = true;
       };
       "claudeCode.preferredLocation" = "panel";
+      # Fetch plugins and marketplaces over HTTPS, skipping the GitHub SSH probe.
+      "claudeCode.environmentVariables" = [
+        { name = "CLAUDE_CODE_PLUGIN_PREFER_HTTPS"; value = "1"; }
+      ];
       # Configure clangd path.
       "clangd.path" = "${pkgs.clang-tools}/bin/clangd";
       # Configure vscode-pets.

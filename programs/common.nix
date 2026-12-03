@@ -30,8 +30,13 @@ let
     '';
   };
   # Force disable __noChroot in claude-code.
+  # Fetch plugins and marketplaces over HTTPS, skipping the GitHub SSH probe.
   claude-code' = pkgs.claude-code.overrideAttrs (prev: {
     __noChroot = false;
+    postInstall = (prev.postInstall or "") + ''
+      wrapProgram $out/bin/claude \
+        --set-default CLAUDE_CODE_PLUGIN_PREFER_HTTPS 1
+    '';
   });
 in {
   # Allow unfree packages.
