@@ -39,6 +39,7 @@
           ./programs/ghostty.nix
           ./programs/vlc.nix
           ./programs/vscodium.nix
+          ./programs/zed.nix
         ];
       };
 
