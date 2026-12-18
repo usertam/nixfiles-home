@@ -75,6 +75,7 @@ in {
     nix-index
     nixfmt
     nmap'
+    opencode
     openssh
     p7zip
     pigz'
