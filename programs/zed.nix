@@ -41,4 +41,9 @@
       agent_servers.claude-acp.type = "registry";
     };
   };
+
+  # Install language server for nix.
+  home.packages = with pkgs; [
+    nil
+  ];
 }
